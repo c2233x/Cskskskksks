@@ -817,7 +817,7 @@ body>canvas{position:fixed!important;left:0!important;top:0!important;width:100v
         })();
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="./GLTFLoader.js?v=1.11.8"></script>
 
 <!-- Ciudad.js se descarga al entrar a la ciudad; no se carga durante la granja. -->
 <script>
@@ -857,7 +857,7 @@ window.addEventListener('unhandledrejection', function(e){ try { var r=e.reason,
         {id:'pozo',x:-390,z:-440,radius:48,insects:false}
     ],
     cityExitRadius:310,cityTunnel:{x:0,z:-75},cityGate:{x:-96,z:-442},saveWeightGoal:52,
-    goods:{maiz:{label:'Maíz',price:8,color:0xe3b949,food:true,icon:'🌽',buyable:true},trigo:{label:'Trigo',price:7,color:0xd8c27c,food:true,icon:'🌾',buyable:true},zanahoria:{label:'Zanahorias',price:10,color:0xe77a37,food:true,icon:'🥕',buyable:true},heno:{label:'Heno',price:6,color:0xc4a24c,food:true,icon:'🌿',buyable:true},pienso:{label:'Pienso',price:12,color:0x8c7049,food:true,icon:'🫘',buyable:true},huevos:{label:'Huevos',price:5,color:0xf2e8cb,food:false,icon:'🥚',buyable:false},agua:{label:'Agua',price:0,color:0x5aa8d7,food:false,icon:'💧',buyable:false},madera:{label:'Madera',price:9,color:0x805536,food:false,icon:'🪵',buyable:true},balde:{label:'Balde resistente',price:18,color:0x7f9aa7,food:false,icon:'🪣',buyable:true,model:'bucket'},antorcha:{label:'Antorcha',price:22,color:0xd78332,food:false,icon:'🔥',buyable:true,buildable:true,model:'torch'},muro_madera:{label:'Muro de madera',price:28,color:0x8f633b,food:false,icon:'🪵',buyable:true,buildable:true,model:'wood-wall'},muro_ladrillo:{label:'Muro de ladrillo',price:42,color:0x9a5542,food:false,icon:'🧱',buyable:true,buildable:true,model:'brick-wall'},puerta:{label:'Puerta de madera',price:32,color:0x754727,food:false,icon:'🚪',buyable:true,buildable:true,model:'door'},ventana:{label:'Ventana con cristal',price:24,color:0x8bc8dc,food:false,icon:'🪟',buyable:true,buildable:true,model:'window'},techo:{label:'Panel de tejado',price:30,color:0x765044,food:false,icon:'🏠',buyable:true,buildable:true,model:'roof'},manzanas:{label:'Manzanas',price:0,color:0xc83c36,food:true,icon:'🍎',buyable:false},},
+    goods:{maiz:{label:'Maíz',price:8,color:0xe3b949,food:true,icon:'🌽',buyable:true},trigo:{label:'Trigo',price:7,color:0xd8c27c,food:true,icon:'🌾',buyable:true},zanahoria:{label:'Zanahorias',price:10,color:0xe77a37,food:true,icon:'🥕',buyable:true},heno:{label:'Heno',price:6,color:0xc4a24c,food:true,icon:'🌿',buyable:true},pienso:{label:'Pienso',price:12,color:0x8c7049,food:true,icon:'🫘',buyable:true},huevos:{label:'Huevos',price:5,color:0xf2e8cb,food:false,icon:'🥚',buyable:false},agua:{label:'Agua',price:0,color:0x5aa8d7,food:false,icon:'💧',buyable:false},madera:{label:'Madera',price:9,color:0x805536,food:false,icon:'🪵',buyable:true},balde:{label:'Balde resistente',price:18,color:0x7f9aa7,food:false,icon:'🪣',buyable:true,model:'bucket'},antorcha:{label:'Antorcha',price:22,color:0xd78332,food:false,icon:'🔥',buyable:true,buildable:true,model:'torch'},muro_madera:{label:'Muro de madera',price:28,color:0x8f633b,food:false,icon:'🪵',buyable:true,buildable:true,model:'wood-wall'},muro_ladrillo:{label:'Muro de ladrillo',price:42,color:0x9a5542,food:false,icon:'🧱',buyable:true,buildable:true,model:'brick-wall'},puerta:{label:'Puerta de madera',price:32,color:0x754727,food:false,icon:'🚪',buyable:true,buildable:true,model:'door'},ventana:{label:'Ventana con cristal',price:24,color:0x8bc8dc,food:false,icon:'🪟',buyable:true,buildable:true,model:'window'},techo:{label:'Panel de tejado',price:30,color:0x765044,food:false,icon:'🏠',buyable:true,buildable:true,model:'roof'},manzanas:{label:'Manzanas',price:0,color:0xc83c36,food:true,icon:'🍎',buyable:false},manzana_verde:{label:'Manzana verde',price:9,color:0x479e14,food:true,icon:'🍏',buyable:true},tomate:{label:'Tomates',price:8,color:0xd93228,food:true,icon:'🍅',buyable:true},papa:{label:'Papas',price:7,color:0xb7834d,food:true,icon:'🥔',buyable:true},calabaza:{label:'Calabaza',price:12,color:0xef8b22,food:true,icon:'🎃',buyable:true},cebolla:{label:'Cebolla',price:7,color:0xc9a1bb,food:true,icon:'🧅',buyable:true},naranja:{label:'Naranjas',price:8,color:0xf47b20,food:true,icon:'🍊',buyable:true},},
     missionOrder:['meetBenja','harvest','eggs','delivery','orchard','repair','water','tractor','feed','warehouse']
 };
 const FARM_CENTER=FARM_MAP_CONFIG.center;
@@ -942,8 +942,8 @@ const CITY_SCAVENGE_LOOT=[
  {id:'piezas-mecanicas',label:'Piezas mecánicas',icon:'🔩',color:0x9b9b91}
 ];
         let farmMissionOrder=FARM_MISSION_ORDER.slice(),farmMissionIndex=0,farmMissionCycle=0,farmMissionId='harvest',farmBenjaMet=false;
-        let farmCarriedGoods={maiz:0,trigo:0,zanahoria:0,heno:0,pienso:0,huevos:0,agua:0,madera:0,manzanas:0};
-        let farmWarehouseStock={maiz:0,trigo:0,zanahoria:0,heno:0,pienso:0,huevos:0,agua:0,madera:6,manzanas:0};
+        let farmCarriedGoods={maiz:0,trigo:0,zanahoria:0,heno:0,pienso:0,huevos:0,agua:0,madera:0,manzanas:0,manzana_verde:0,tomate:0,papa:0,calabaza:0,cebolla:0,naranja:0};
+        let farmWarehouseStock={maiz:0,trigo:0,zanahoria:0,heno:0,pienso:0,huevos:0,agua:0,madera:6,manzanas:0,manzana_verde:0,tomate:0,papa:0,calabaza:0,cebolla:0,naranja:0};
         let farmInventoryPanelMode='',farmInventoryPanelBound=false,farmLastHudUpdate=0;
         let farmDefenseLevel=0,farmBenjaHealth=100,farmRaidActive=false,farmRaidTriggered=false,farmRaidNightWasActive=false;
 let farmPigstyLevel=0,farmWaterStorageLevel=1,farmBenjaCleanliness=100,farmBenjaLastCleanlinessTick=0;
@@ -5095,7 +5095,7 @@ function createFarmMissionProps(){
             addFarmCollider(FARM_STORAGE_POS.x-29.5,FARM_STORAGE_POS.z+41,29,1.9,0,'storage-front-left',16);
             addFarmCollider(FARM_STORAGE_POS.x+29.5,FARM_STORAGE_POS.z+41,29,1.9,0,'storage-front-right',16);
             const itemGeometry={
-                maiz:new THREE.CylinderGeometry(.22,.34,1.35,7),
+                maiz:new THREE.CylinderGeometry(.22,.34,1.35,7),manzana_verde:new THREE.SphereGeometry(.48,8,6),tomate:new THREE.SphereGeometry(.48,8,6),papa:new THREE.SphereGeometry(.48,8,6),calabaza:new THREE.SphereGeometry(.58,9,7),cebolla:new THREE.SphereGeometry(.48,8,6),naranja:new THREE.SphereGeometry(.48,8,6),
                 trigo:new THREE.ConeGeometry(.38,1.55,6),
                 zanahoria:new THREE.ConeGeometry(.42,1.5,7),
                 heno:new THREE.BoxGeometry(1.3,.92,1.15),
@@ -5128,12 +5128,12 @@ function createFarmMissionProps(){
                 puerta:new THREE.MeshStandardMaterial({color:0x754727,roughness:.93}),
                 ventana:new THREE.MeshStandardMaterial({color:0x8bc8dc,transparent:true,opacity:.72,roughness:.2}),
                 techo:new THREE.MeshStandardMaterial({color:0x765044,roughness:.94}),
-                manzanas:new THREE.MeshStandardMaterial({color:0xc83c36,roughness:.72})
+                manzanas:new THREE.MeshStandardMaterial({color:0xc83c36,roughness:.72}),manzana_verde:new THREE.MeshStandardMaterial({color:0x77ae37,roughness:.72}),tomate:new THREE.MeshStandardMaterial({color:0xd93228,roughness:.72}),papa:new THREE.MeshStandardMaterial({color:0xb7834d,roughness:.94}),calabaza:new THREE.MeshStandardMaterial({color:0xef8b22,roughness:.84}),cebolla:new THREE.MeshStandardMaterial({color:0xc9a1bb,roughness:.8}),naranja:new THREE.MeshStandardMaterial({color:0xf47b20,roughness:.8})
             };
-            const types=Object.keys(FARM_GOODS),dummy=new THREE.Object3D(),shelfXs=[-30,-15,15,30],shelfZs=[-25,-8,9,26];
+            const types=Object.keys(FARM_GOODS),dummy=new THREE.Object3D(),shelfXs=[-34,-20.4,-6.8,6.8,20.4,34],shelfZs=[-25,-8,9,26];
             types.forEach((type,index)=>{
               try{
-                const col=index%4,row=Math.floor(index/4),lx=shelfXs[col],lz=shelfZs[row];
+                const col=index%6,row=Math.floor(index/6),lx=shelfXs[col],lz=shelfZs[row];
                 const pallet=new THREE.Group();pallet.position.set(lx,.34,lz);pallet.frustumCulled=false;storage.add(pallet);
                 const palletTop=new THREE.Mesh(new THREE.BoxGeometry(11,.28,9.7),darkWood);palletTop.castShadow=true;palletTop.receiveShadow=true;pallet.add(palletTop);
                 for(let px=-4.3;px<=4.4;px+=2.15){const slat=new THREE.Mesh(new THREE.BoxGeometry(1.75,.18,9.6),wood);slat.position.set(px,.22,0);slat.castShadow=true;pallet.add(slat);}
@@ -5168,7 +5168,7 @@ function createFarmMissionProps(){
                 farmStorageVisuals[type]=items;farmStorageBins[type]=pallet;
               }catch(error){
                 console.warn('Modelo de almacen simplificado para '+type,error);
-                const col=index%4,row=Math.floor(index/4),lx=shelfXs[col],lz=shelfZs[row];
+                const col=index%6,row=Math.floor(index/6),lx=shelfXs[col],lz=shelfZs[row];
                 if(!farmStorageBins[type]){const palletFallback=new THREE.Mesh(new THREE.BoxGeometry(11,.55,10),darkWood);palletFallback.position.set(lx,.34,lz);palletFallback.frustumCulled=false;storage.add(palletFallback);farmStorageBins[type]=palletFallback;}
                 const fallback=new THREE.Group();fallback.frustumCulled=false;fallback.userData.storageFallback={geometry:new THREE.BoxGeometry(1.1,1.1,1.1),material:wood,lx,lz,type};storage.add(fallback);farmStorageVisuals[type]=fallback;
                 farmRefreshStorageFallback(fallback,Math.max(0,Math.min(60,Number(farmWarehouseStock[type])||0)));
@@ -5403,24 +5403,46 @@ const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.055,.08,5,7),new THREE.
  group.children.forEach((item,index)=>{item.visible=index<wanted;});
 }
 function farmLoadProduceModels(){
- if(!THREE.GLTFLoader||farmProduceModelsLoading)return;
- farmProduceModelsLoading=true;
- const loader=new THREE.GLTFLoader();
- loader.load('./Modelos/Items/productos.glb?v=1.0',gltf=>{
-  const map={maiz:'Maiz',zanahoria:'Zanahoria',manzanas:'Manzana',trigo:'Trigo',huevos:'Huevos'};
-  Object.entries(map).forEach(([type,name])=>{
-   const source=gltf.scene.getObjectByName(name);if(!source||!source.isMesh)return;
-   const target=farmStorageVisuals[type];if(!target||!target.isInstancedMesh)return;
-   const geometry=source.geometry.clone();geometry.rotateX(-Math.PI/2);geometry.computeBoundingBox();
-   const bounds=geometry.boundingBox,center=bounds.getCenter(new THREE.Vector3());
-   geometry.translate(-center.x,-bounds.min.y,-center.z);geometry.computeVertexNormals();
-   const material=new THREE.MeshStandardMaterial({vertexColors:!!geometry.getAttribute('color'),roughness:.88});
-   target.geometry.dispose();target.geometry=geometry;
-   if(target.material&&target.material.dispose)target.material.dispose();target.material=material;
-   target.instanceMatrix.needsUpdate=true;target.frustumCulled=false;
-  });
-  farmProduceModelsLoading=false;refreshFarmStorageVisuals();
- },undefined,error=>{farmProduceModelsLoading=false;console.warn('No se pudieron cargar los modelos GLB de productos',error);});
+  if(!THREE.GLTFLoader||farmProduceModelsLoading)return;
+  farmProduceModelsLoading=true;
+  const loader=new THREE.GLTFLoader();
+  const fail=error=>{
+    farmProduceModelsLoading=false;
+    console.warn('No se pudieron cargar los GLB de alimentos',error);
+  };
+  fetch('./Modelos/Items/alimentos_3d/alimentos.glb.gz.b64?v=1.11.8')
+   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.text();})
+   .then(encoded=>{
+     if(!window.DecompressionStream)throw new Error('El navegador no permite abrir el paquete gzip');
+     const binary=atob(encoded.replace(/\\s/g,''));
+     const bytes=new Uint8Array(binary.length);
+     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+     return new Response(stream).arrayBuffer();
+   })
+   .then(buffer=>{
+     loader.parse(buffer,'',gltf=>{
+       const map={manzanas:'Manzana_Roja',manzana_verde:'Manzana_Verde',zanahoria:'Zanahoria',tomate:'Tomate',papa:'Papa',calabaza:'Calabaza',cebolla:'Cebolla',naranja:'Naranja'};
+       Object.entries(map).forEach(([type,name])=>{
+         const source=gltf.scene.getObjectByName(name),target=farmStorageVisuals[type];
+         if(!source||!source.isMesh||!target||!target.isInstancedMesh)return;
+         const geometry=source.geometry.clone();
+         geometry.rotateX(-Math.PI/2);
+         geometry.computeBoundingBox();
+         const bounds=geometry.boundingBox,center=bounds.getCenter(new THREE.Vector3());
+         geometry.translate(-center.x,-bounds.min.y,-center.z);
+         geometry.computeVertexNormals();
+         const material=new THREE.MeshStandardMaterial({vertexColors:!!geometry.getAttribute('color'),roughness:.88});
+         target.geometry.dispose();target.geometry=geometry;
+         if(target.material&&target.material.dispose)target.material.dispose();
+         target.material=material;
+         target.instanceMatrix.needsUpdate=true;target.frustumCulled=false;
+       });
+       farmProduceModelsLoading=false;
+       refreshFarmStorageVisuals();
+     },undefined,fail);
+   })
+   .catch(fail);
 }
 let farmProduceModelsLoading=false;
 function refreshFarmStorageVisuals(){

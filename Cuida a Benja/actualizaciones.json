@@ -1,8 +1,19 @@
 {
   "game": "Cuida a Benja",
   "edition": "Cuida a Benja",
-  "version": "1.11.7",
+  "version": "1.11.8",
   "updates": [
+    {
+      "version": "1.11.8",
+      "title": "Ocho modelos GLB nuevos para el almacén",
+      "date": "4 de diciembre de 2026",
+      "changes": [
+        "El almacén incorpora modelos GLB ligeros de manzana roja, manzana verde, zanahoria, tomate, papa, calabaza, cebolla y naranja.",
+        "Se agregan seis alimentos nuevos a la tienda, la carga y las existencias guardadas.",
+        "Se amplía la distribución del almacén a seis columnas de estantes y se conservan modelos simples como respaldo.",
+        "El cargador GLTF y el paquete de modelos se sirven desde archivos del repositorio."
+      ]
+    },
     {
       "version": "1.11.7",
       "title": "Log de rendimiento integrado en Ajustes",
